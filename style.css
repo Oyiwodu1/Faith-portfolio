@@ -90,7 +90,7 @@ button:focus-visible {
 .nav-links {
     display: flex;
     align-items: center;
-    gap: 34px;
+    gap: 28px;
     list-style: none;
 }
 
@@ -152,7 +152,8 @@ button:focus-visible {
 
 .hero h1,
 .section-heading h2,
-.contact-container h2 {
+.contact-container h2,
+.resume-content h2 {
     font-family: var(--heading-font);
     font-weight: 600;
     line-height: 1.15;
@@ -164,7 +165,8 @@ button:focus-visible {
 }
 
 .hero h1 span,
-.section-heading h2 span {
+.section-heading h2 span,
+.resume-content h2 span {
     color: #C58D76;
 }
 
@@ -186,6 +188,7 @@ button:focus-visible {
     display: inline-flex;
     align-items: center;
     justify-content: center;
+    gap: 9px;
     padding: 13px 24px;
     border-radius: 5px;
     font-size: 0.9rem;
@@ -364,6 +367,85 @@ button:focus-visible {
     margin-top: 17px;
 }
 
+/* RESUME / CV */
+
+.resume-section {
+    background:
+        radial-gradient(circle at top right, #49352E, transparent 55%),
+        var(--charcoal);
+}
+
+.resume-card {
+    display: grid;
+    grid-template-columns: 1.5fr 0.5fr;
+    align-items: center;
+    gap: 50px;
+    padding: 55px;
+    background: linear-gradient(145deg, #382D28, #302723);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.15);
+}
+
+.resume-content h2 {
+    font-size: clamp(2rem, 4vw, 2.8rem);
+    max-width: 600px;
+}
+
+.resume-content > p:not(.eyebrow) {
+    color: var(--muted-text);
+    max-width: 570px;
+    margin-top: 20px;
+}
+
+.resume-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 30px;
+}
+
+.resume-icon {
+    width: 165px;
+    height: 195px;
+    justify-self: center;
+    position: relative;
+    padding: 25px 20px;
+    background: rgba(217, 198, 181, 0.06);
+    border: 1px solid rgba(217, 198, 181, 0.3);
+    border-radius: 8px;
+    transform: rotate(3deg);
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.resume-icon > span:first-child {
+    color: #C58D76;
+    font-family: var(--heading-font);
+    font-size: 2.5rem;
+    font-weight: 700;
+}
+
+.resume-icon-line {
+    width: 100%;
+    height: 5px;
+    border-radius: 5px;
+    background: rgba(217, 198, 181, 0.35);
+}
+
+.resume-icon-line.short {
+    width: 65%;
+}
+
+.resume-icon-mark {
+    position: absolute;
+    right: 17px;
+    bottom: 14px;
+    color: #C58D76;
+    font-size: 1.3rem;
+}
+
 /* SKILLS */
 
 .skills-grid {
@@ -484,6 +566,8 @@ button:focus-visible {
     margin-top: 9px;
 }
 
+/* MORE PROJECTS */
+
 .more-projects {
     margin-top: 40px;
     text-align: center;
@@ -600,7 +684,16 @@ button:focus-visible {
     }
 
     .nav-links {
-        gap: 20px;
+        gap: 18px;
+    }
+
+    .resume-card {
+        grid-template-columns: 1fr;
+        gap: 35px;
+    }
+
+    .resume-icon {
+        display: none;
     }
 }
 
@@ -678,6 +771,19 @@ button:focus-visible {
     .skill-card,
     .project-card {
         padding: 25px;
+    }
+
+    .resume-card {
+        padding: 30px 23px;
+    }
+
+    .resume-buttons {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .resume-buttons .btn {
+        width: 100%;
     }
 
     .contact-container .hero-buttons {
