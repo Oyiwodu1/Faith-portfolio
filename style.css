@@ -9,9 +9,12 @@
     --white: #FFFFFF;
     --muted-text: #AFA39A;
     --border: rgba(217, 198, 181, 0.15);
+
     --heading-font: "Playfair Display", Georgia, serif;
     --body-font: "DM Sans", sans-serif;
 }
+
+/* RESET */
 
 * {
     margin: 0;
@@ -40,10 +43,23 @@ button {
     font: inherit;
 }
 
+button,
+a {
+    -webkit-tap-highlight-color: transparent;
+}
+
+a:focus-visible,
+button:focus-visible {
+    outline: 2px solid #DDA58F;
+    outline-offset: 4px;
+}
+
 .container {
     width: min(1120px, 90%);
     margin: 0 auto;
 }
+
+/* NAVIGATION */
 
 .header {
     background: rgba(36, 35, 35, 0.95);
@@ -92,6 +108,11 @@ button {
     padding: 11px 20px;
     border: 1px solid var(--beige);
     border-radius: 30px;
+}
+
+.nav-links .nav-contact:hover {
+    background: var(--beige);
+    color: var(--charcoal);
 }
 
 .menu-toggle {
@@ -204,6 +225,12 @@ button {
 .hero-socials a {
     color: var(--beige);
 }
+
+.hero-socials a:hover {
+    color: var(--white);
+}
+
+/* HERO VISUAL */
 
 .hero-visual {
     position: relative;
@@ -483,20 +510,45 @@ button {
     font-size: clamp(2.3rem, 5vw, 3.6rem);
 }
 
-.contact-container > p:not(.eyebrow) {
+.contact-container > p:not(.eyebrow):not(.contact-email) {
     color: #E5D1C7;
     margin: 20px auto 30px;
     max-width: 550px;
 }
 
+.contact-container .hero-buttons {
+    justify-content: center;
+    margin-top: 30px;
+}
+
 .btn-light {
     background: var(--cream);
     color: var(--deep-brown);
+    border: 1px solid var(--cream);
 }
 
 .btn-light:hover {
     background: var(--white);
     transform: translateY(-3px);
+}
+
+.contact-email {
+    margin-top: 28px;
+    font-size: 0.95rem;
+    letter-spacing: 0.5px;
+    color: #F5DCD0;
+}
+
+.contact-email a {
+    display: inline-block;
+    padding-bottom: 3px;
+    border-bottom: 1px solid rgba(245, 220, 208, 0.5);
+    transition: 0.3s ease;
+}
+
+.contact-email a:hover {
+    color: var(--white);
+    border-color: var(--white);
 }
 
 /* FOOTER */
@@ -527,7 +579,7 @@ button {
     color: var(--cream);
 }
 
-/* RESPONSIVE DESIGN */
+/* TABLET RESPONSIVENESS */
 
 @media (max-width: 800px) {
     .hero {
@@ -551,6 +603,8 @@ button {
         gap: 20px;
     }
 }
+
+/* MOBILE RESPONSIVENESS */
 
 @media (max-width: 600px) {
     .navbar {
@@ -626,11 +680,26 @@ button {
         padding: 25px;
     }
 
+    .contact-container .hero-buttons {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .contact-container .btn {
+        width: 100%;
+    }
+
+    .contact-email {
+        font-size: 0.88rem;
+    }
+
     .footer-content {
         flex-direction: column;
         text-align: center;
     }
 }
+
+/* REDUCED MOTION ACCESSIBILITY */
 
 @media (prefers-reduced-motion: reduce) {
     *,
@@ -638,5 +707,6 @@ button {
     *::after {
         scroll-behavior: auto !important;
         transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
     }
 }
