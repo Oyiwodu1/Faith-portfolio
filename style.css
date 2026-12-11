@@ -367,6 +367,80 @@ button:focus-visible {
     margin-top: 17px;
 }
 
+/* EDUCATION */
+
+.education-section {
+    background: var(--charcoal);
+}
+
+.education-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 28px;
+    max-width: 780px;
+    padding: 38px;
+    background: linear-gradient(145deg, #382D28, #302723);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    transition: 0.3s ease;
+}
+
+.education-card:hover {
+    transform: translateY(-5px);
+    border-color: #A66B57;
+}
+
+.education-icon {
+    flex-shrink: 0;
+    width: 55px;
+    height: 55px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: rgba(197, 141, 118, 0.12);
+    color: #C58D76;
+    font-size: 1.6rem;
+}
+
+.education-year {
+    color: #C58D76;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    margin-bottom: 8px;
+}
+
+.education-details h3 {
+    font-family: var(--heading-font);
+    font-size: 1.7rem;
+    color: var(--cream);
+    margin-bottom: 5px;
+}
+
+.education-degree {
+    color: var(--beige);
+    font-weight: 600;
+    margin-bottom: 14px;
+}
+
+.education-description {
+    color: var(--muted-text);
+    font-size: 0.9rem;
+    max-width: 580px;
+    margin-bottom: 18px;
+}
+
+.education-status {
+    display: inline-block;
+    padding: 5px 14px;
+    border: 1px solid rgba(197, 141, 118, 0.4);
+    border-radius: 30px;
+    color: #DDA58F;
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+
 /* RESUME / CV */
 
 .resume-section {
@@ -771,6 +845,16 @@ button:focus-visible {
     .skill-card,
     .project-card {
         padding: 25px;
+    }
+
+    .education-card {
+        flex-direction: column;
+        padding: 25px;
+        gap: 18px;
+    }
+
+    .education-details h3 {
+        font-size: 1.4rem;
     }
 
     .resume-card {
